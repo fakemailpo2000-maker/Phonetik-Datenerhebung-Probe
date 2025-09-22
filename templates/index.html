@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wörter und Aufnahme</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            margin: 10px 0;
+        }
+        button {
+            margin-right: 10px;
+            padding: 5px 10px;
+            font-size: 14px;
+        }
+        .status {
+            font-size: 14px;
+            color: green;
+        }
+        .status.error {
+            color: red;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .instructions {
+            background-color: #f8f8f8;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Studie - Herder Institut</h1>
+
+    <!-- Instructions Section (German and Ukrainian) -->
+    <div class="instructions">
+        <h2>Bevor Sie mit der Aufnahme beginnen:</h2>
+        <p><strong>Deutsch:</strong></p>
+        <p>1. Geben Sie bitte Ihren ganzen Namen in das Textfeld unten ein.</p>
+        <p>2. Wählen Sie dann ein Wort aus der Liste aus, sodass der Aufnahmeprozess beginnen kann.</p>
+        <p>3. Lesen Sie bitte das angeklickte Wort laut vor. Sie habe dafür 4 Sekunden Zeit.</p>
+        <p>4. Ihre Aufnahme wird automatisch gespeichert, nachdem die Aufnahme beendet ist.</p>
+
+        <p><strong>Ukrainian:</strong></p>
+        <p>1. Будь ласка, введіть своє ім'я у текстове поле нижче.</p>
+        <p>2. Потім виберіть слово зі списку та натисніть кнопку "Записати".</p>
+        <p>3. Процес запису розпочнеться після короткого відліку часу (4... 3... 2... 1...).</p>
+        <p>4. Ваш запис буде автоматично збережений після завершення запису.</p>
+    </div>
+
+    <!-- Name Input Field -->
+    <p>Bitte geben Sie Ihren Namen ein:</p>
+    <input type="text" id="username" placeholder="Ihr Name" autofocus>
+
+    <!-- Words List (Now displayed in one column again) -->
+    <ul>
+        {% for word in words %}
+            <li>
+                <button id="button-{{ word }}" onclick="startRecording('{{ word }}')">{{ word }}</button>
+                <span id="status-{{ word }}" class="status"></span>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <script>
+        let mediaRecorder;
+        let audioChunks = [];
+        let isRecording = false; // Track recording state
+
+        function setButtonsEnabled(enabled) {
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.disabled = !enabled;
+            });
+        }
+
+        function startRecording(word) {
+            const username = document.getElementById("username").value.trim();
+            if (!username) {
+                alert("Bitte geben Sie Ihren Namen ein, bevor Sie mit der Aufnahme beginnen.");
+                return;
+            }
+
+            if (isRecording) return; // Prevent starting a new recording
+
+            isRecording = true; // Set recording state
+            setButtonsEnabled(false); // Disable all buttons
+            const statusElement = document.getElementById(`status-${word}`);
+            statusElement.innerText = "Recording: 4...";
+            statusElement.classList.remove('error');
+
+            // Reset audio chunks
+            audioChunks = [];
+
+            navigator.mediaDevices.getUserMedia({ audio: true })
+                .then(stream => {
+                    mediaRecorder = new MediaRecorder(stream);
+
+                    mediaRecorder.ondataavailable = event => {
+                        audioChunks.push(event.data);
+                    };
+
+                    mediaRecorder.onstop = () => {
+                        const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+
+                        // Convert audio to Base64
+                        const reader = new FileReader();
+                        reader.onloadend = () => {
+                            const base64Audio = reader.result.split(',')[1];
+
+                            // Send audio to server with word and username
+                            fetch('/upload_audio', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                },
+                                body: JSON.stringify({ audio: base64Audio, word, username })
+                            })
+                            .then(response => {
+                                if (!response.ok) {
+                                    throw new Error('Fehler beim Hochladen.');
+                                }
+                                return response.json();
+                            })
+                            .then(data => {
+                                statusElement.innerText = "Audio gespeichert!";
+                            })
+                            .catch(error => {
+                                console.error('Fehler:', error);
+                                statusElement.innerText = "Fehler beim Speichern!";
+                                statusElement.classList.add('error');
+                            })
+                            .finally(() => {
+                                isRecording = false; // Reset recording state
+                                setButtonsEnabled(true); // Re-enable all buttons
+                            });
+                        };
+                        reader.readAsDataURL(audioBlob);
+                    };
+
+                    // Start the recording and countdown
+                    mediaRecorder.start();
+                    let countdown = 4; // Recording duration in seconds
+                    const countdownInterval = setInterval(() => {
+                        statusElement.innerText = `Recording: ${countdown}...`;
+                        countdown--;
+
+                        if (countdown < 0) {
+                            clearInterval(countdownInterval); // Stop countdown
+                            mediaRecorder.stop(); // Stop recording
+                            statusElement.innerText = "Verarbeite...";
+                        }
+                    }, 1000); // Update every second
+                })
+                .catch(err => {
+                    console.error("Mikrofonfehler:", err);
+                    statusElement.innerText = "Mikrofonfehler!";
+                    statusElement.classList.add('error');
+                    isRecording = false; // Reset recording state
+                    setButtonsEnabled(true); // Re-enable buttons
+                });
+        }
+    </script>
+</body>
+</html>

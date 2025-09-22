@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "aussprache",
+  "private_key_id": "4c761db7e157c126a1c6cab88645e2976249960a",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC9fnisnQKCkmhT\nVqUT6C5lwhqlNwMZS8wl6v0CBDMTcBfaGvmGNQxe05Vbc1iw0SjHksvDhSQ/pFL0\nmLFy8hlg99yyMyZgU0ya3Jqx4eygM2syQku1urHLU/hgXa+Leek+LH3i/N+3YGF+\nYmp1j04I9snlsCAUCEWuWNq/U/EarA+7mBHkC8CoV4V82xOLeQ+FdfuxNCsVxs6m\nPQZtEtfy3sFL/FbX/0IJA3FpHiidaB9TN4blTkdnNMkB6Fj5ZA3dDSGx5gzZyKOw\nqPyvWRc4vhj0FGstTN7HqwGYmbXv3zzumvF4aqSWwvS36crqNbezIddHq1Pb5dsv\nBoc+mTdHAgMBAAECggEAEWD4e0g5EzWPONlw8VbxbmazX+SgNaE0e2PGSXmOH6G/\npkKkENFrrYS1JXp6L1k3ZrpJUsiyrt2IuCMK3zJh7nk89eDoC5yIIYnK7DZ+p6Cf\nm6/l1qhlJvMwC9J7x4xqPkgBUaCEegJuXpNzFQ4MB5luodCZ2Ix7q4Y9pZ9ytNHb\ngEVrNlsEwhwCA+xownZ78+a9tleiyMf6toPgRTEPkZkcAtW4I6bv67mz1dYW7Vkq\n+eE1JkRQitcrcCw1FVb5uy1mdaAu3iTwFP8mL3H2IxgMqKd5eIUA7ubOpILFGcXo\npx8Phb/oQJOxae+MYO9Mi3sysOjGI9NuMc0LWfmIPQKBgQDkdZGtWdTMH//dVR+E\nQtM69r8LhqNPjAmBsM56fnqkEftPom6yH787HX4sPpUJsKs+fG/MCsN776P3eY+M\nwSqF1lw3ERxvzRAypoRakc8gMWzQVnE1jnr0g7RcRxCrZQBGc6II/qAYLQW/95di\njm6I+YN+UrSk/wO0N2wFNbCcDQKBgQDUVmex9fEOgiJImkmTSvrefH+K0JM8whPe\nj2YJjftCx2koR0iPYvTDfV9BDeq7EfWTbP6sKRVl0He9u+YAQ+R4yv4b4oBKmULx\nCCGk4T5W0OB3tshSu3xOkvC5PPIceM+9Qa1CI+g8MQI6HMUNYedcmy0WcdhgbNeA\n2RjvqoeHowKBgQCGO9pDm9OfuHGTL8/b25PXQmHQOOS9+Y8gZ616ZdRTkMkz6kHW\nYTbwWgznnEHftrF3fpAFuJFRweV6pC9HSbxddS0rod8uhbOtvw9nU+L6jG/eHdxY\n1oXCI5yW156gxjCaNJkRZeLVMab+O1D0tLGXw9uSHrBLfhdEDYhnqztBBQKBgBL1\n1DST3X6KKD2LaV55p4UOYOUoUr1uJxAMhfP8dZ805zLtipEjKO/71fGdKISjyeXs\nKaF92adJwidzC8qiRVhz59TdmM8QeGXFcBuk8UgXRrPp4mFg1Gy/ujcQNh5Mu2AO\n6UWqpyYYyjYeM4pKX7ppMNF8QPH7RhL/T7a253s5AoGBAJVbASfgPHk/sTXQKlI7\ncRtzZ+2BgKtedq4jfkP+K9duG8olYBlX8DxFwaXPR8rhh3YUgEv7OzZ94YxwPxwC\nS1Ka8MF9+wyCOC/gC3f5HCR3HzNLEWsGAT2YL39Xs0llz0iwgBJljzEDjrZ5XD6a\nRlHnvNUQjAh9lLufNABDr04t\n-----END PRIVATE KEY-----\n",
+  "client_email": "driveapizugang@aussprache.iam.gserviceaccount.com",
+  "client_id": "114339685439623723867",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/driveapizugang%40aussprache.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
